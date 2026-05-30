@@ -3,13 +3,17 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36603.0
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankingApplication", "BankingApplication.csproj", "{7646FB54-BEF6-4DEB-A183-C1E3981EE2DF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BankingApplication", "BankingApplication.csproj", "{7646FB54-BEF6-4DEB-A183-C1E3981EE2DF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day2_Activity1_Console.", "..\Day2_Activity1_Console\Day2_Activity1_Console..csproj", "{A1B48F62-5466-4438-AA54-64E111E21E10}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Day2_Activity1_Console.", "..\Day2_Activity1_Console\Day2_Activity1_Console..csproj", "{A1B48F62-5466-4438-AA54-64E111E21E10}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day2_Activity2_Console", "..\Day2_Activity2_Console\Day2_Activity2_Console.csproj", "{27E99F24-6931-45E9-9FE6-8699BE81FD1E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Day2_Activity2_Console", "..\Day2_Activity2_Console\Day2_Activity2_Console.csproj", "{27E99F24-6931-45E9-9FE6-8699BE81FD1E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day2_Activity3_Console.", "..\Day2_Activity3_Console\Day2_Activity3_Console..csproj", "{76D38A97-196A-49E7-8A0C-268B028E6A47}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Day2_Activity3_Console.", "..\Day2_Activity3_Console\Day2_Activity3_Console..csproj", "{76D38A97-196A-49E7-8A0C-268B028E6A47}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day2_Activity5_Console", "..\Day2_Activity5_Console\Day2_Activity5_Console.csproj", "{4C839261-1061-4015-A081-9027F9F434BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day2_Activity6_Console", "..\Day2_Activity6_Console\Day2_Activity6_Console.csproj", "{AF3454D3-B4EB-4ED6-94FB-23D74A3F3ABD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +37,14 @@ Global
 		{76D38A97-196A-49E7-8A0C-268B028E6A47}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{76D38A97-196A-49E7-8A0C-268B028E6A47}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{76D38A97-196A-49E7-8A0C-268B028E6A47}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C839261-1061-4015-A081-9027F9F434BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C839261-1061-4015-A081-9027F9F434BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C839261-1061-4015-A081-9027F9F434BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C839261-1061-4015-A081-9027F9F434BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF3454D3-B4EB-4ED6-94FB-23D74A3F3ABD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF3454D3-B4EB-4ED6-94FB-23D74A3F3ABD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF3454D3-B4EB-4ED6-94FB-23D74A3F3ABD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF3454D3-B4EB-4ED6-94FB-23D74A3F3ABD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

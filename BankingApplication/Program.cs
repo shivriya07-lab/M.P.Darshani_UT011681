@@ -1,5 +1,8 @@
-﻿using System;
+﻿using BankingApplication;
+using System;
 using System.Security.Principal;
+using System.Threading;
+using System.Transactions;
 using System.Xml.Linq;
 
 namespace BankingApplication
@@ -9,9 +12,12 @@ namespace BankingApplication
         public string Bankname;
         public string AccountHolder;
         public string AccountNumber;
-        private decimal Balance;
+        public decimal Balance;
 
-        public void deposite()
+
+        public List<Transaction> Transactions = new List<Transaction>();
+
+        public void deposit()
         {
             Console.WriteLine("Enter deposit amount Please: ");
             decimal depositAmount = decimal.Parse(Console.ReadLine());
@@ -32,36 +38,49 @@ namespace BankingApplication
         }
         public void withdrawal()
         {
-                Console.Write("Enter amount to withdraw: ");
-                decimal amount = Convert.ToDecimal(Console.ReadLine());
+            Console.Write("Enter amount to withdraw: ");
+            decimal amount = Convert.ToDecimal(Console.ReadLine());
 
-                if (amount <= Balance && amount > 0)
-                {
+            if (amount <= Balance && amount > 0)
+            {
                 Balance -= amount;
-                    Console.WriteLine($"You are withdrawing: {amount:C2}");
-                    Console.WriteLine($"Your Current Balance is: {Balance:C2}");
-                }
-                else if (amount <= 0)
-                {
-                    Console.WriteLine("Withdrawal amount must be greater than zero.");
-                }
-                else
-                {
-                    Console.WriteLine("Insufficient balance!");
-                }
-            
+                Console.WriteLine($"You are withdrawing: {amount:C2}");
+                Console.WriteLine($"Your Current Balance is: {Balance:C2}");
+            }
+            else if (amount <= 0)
+            {
+                Console.WriteLine("Withdrawal amount must be greater than zero.");
+            }
+            else
+            {
+                Console.WriteLine("Insufficient balance!");
+            }
+
         }
         public bool withdrawal(decimal amount)
         {
-            if(amount>0&& amount< Balance)
-            { Balance-=amount;
-            return  true;
+            if (amount > 0 && amount < Balance)
+            {
+                Balance -= amount;
+                return true;
             }
             return false;
 
         }
+        public void Showtransaction()
+        {
+            Console.WriteLine("=========== TRANSACTION HISTORY =========");
+            Console.WriteLine();
+
+            if (Transactions.Count == 0)
+            {
+                Console.WriteLine("No transactions yet");
+                return;
+            }
+        }
+
     }
-     
+
 
     internal class Program
     {
@@ -82,7 +101,7 @@ namespace BankingApplication
             Console.ResetColor();
             Console.WriteLine("===== BANK MENU =====");
             Console.WriteLine();
-            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.ForegroundColor = ConsoleColor.Green;
 
             BankAccount Ac = new BankAccount();
             Ac.Bankname = "BANK OF TRUST";
@@ -90,49 +109,60 @@ namespace BankingApplication
             Ac.AccountHolder = "M.Subashani";
             Ac.Balance =509789654785590.00m;
             
-            Console.WriteLine($" {Ac.Bankname} {Ac.AccountNumber}{Ac.AccountHolder}{Ac.Balance}");
+            Console.WriteLine($" {Ac.Bankname}");
+            Console.WriteLine($"{ Ac.AccountNumber} ");
+            Console.WriteLine($"{ Ac.AccountHolder}");
+            Console.WriteLine($"{ Ac.Balance}");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine();
 
-
-
-
-
-            string choice;
+        string choice;
 
 
             do
             {
+               
                 Console.WriteLine("1. View Account");
-                Console.WriteLine("2. Check Balance");
+                Console.WriteLine("2. Transaction Details");
                 Console.WriteLine("3. Deposit");
                 Console.WriteLine("4. Withdraw");
                 Console.WriteLine("5. Exit");
                 Console.WriteLine();
-                Console.ResetColor();
+                Console.ForegroundColor = ConsoleColor.DarkGray;
                 Console.WriteLine("Choose an option: ");
+                
                 choice = Console.ReadLine();
 
                 switch (choice)
                 {
                     case "1":
-                        Console.WriteLine("Viewing Account Details...");
+                        Console.WriteLine("View Account Details...");
+                        Console.WriteLine("------------------------");
                         break;
 
                     case "2":
-                        Console.WriteLine("Checking Balance...");
+                        Console.WriteLine("Transaction Details....");
+                        Ac.deposit();
+                        Ac.withdrawal(1000);
+                        Ac.Showtransaction();
+                        Console.WriteLine("------------------------");
                         break;
 
                     case "3":
-                        Ac.deposite();
+                        Ac.deposit();
+                        Console.WriteLine("------------------------");
                         break;
 
                     case "4":
-                        Ac.withdrawal();
+                        Ac.withdrawal(1000);
+                        Console.WriteLine("------------------------");
                         break;
 
                     case "5":
                         Console.WriteLine("Thank you for using BANK OF TRUST!");
                         Console.WriteLine("Exiting program...");
-                        Thread.Sleep(2000); 
+                        Thread.Sleep(2000);
+                        Console.WriteLine("------------------------");
                         break;
                     
                     default:
@@ -275,19 +305,21 @@ namespace BankingApplication
         static void DisplayWelcome()
         {
 
-            
+            Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine("Welcome to BANK OF TRUST!");
+            Console.WriteLine("**************************");
             Console.WriteLine();
         }
         static void DisplayMenu()
-        {  
+        {
+            
             Console.WriteLine("1. View Account");
-            Console.WriteLine("2. Check Balance");
+            Console.WriteLine("2. Transaction DEtails");
             Console.WriteLine("3. Deposit");
             Console.WriteLine("4. Withdraw");
             Console.WriteLine("5. Exit");
             Console.WriteLine();
-            Console.ResetColor();
+            
            
         }
         static void DisplayDetails()
